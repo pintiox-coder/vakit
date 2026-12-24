@@ -20,15 +20,16 @@
 <main>
 <article class="kart">
 <h1>Vakit Privacy Policy</h1>
-<p class="tarih">Last updated: 17 December 2026</p>
+<p class="tarih">Last updated: 23 December 2026</p>
 <p>This policy describes how the Vakit app published on the App Store (iPhone, iPad, Mac, Apple Watch and widgets) handles information.</p>
 <h2>1. Summary</h2>
-<p>Vakit has no server. The app does not connect to the internet and contains no account, sign-in, analytics or tracking tools. The information you enter in the app stays on your device and is not sent to the developer or anyone else.</p>
+<p>Vakit has no server, and the app contains no sign-in, analytics or tracking tools. The information you enter in the app stays on your device and is not sent to the developer. The app uses the internet in one place only: on iPhone and iPad, when you tap to search in "Nearby mosques", an approximate area and a search word are sent to Apple, and the map is loaded from Apple (see section 5). Everything else works offline.</p>
 <h2>2. Information stored on your device</h2>
 <p>To work, the app stores the following only on your device:</p>
 <ul>
   <li>your chosen city (its name, coordinates and time zone), calculation method and your time adjustments (minute and Hijri day adjustments);</li>
   <li>alert settings (what plays at each prayer time, reminders, days, sounds), language and extra-times settings;</li>
+  <li>Ramadan settings (such as the suhoor alarm, the Lock Screen countdown and the Ramadan date adjustment);</li>
   <li>interface preferences (appearance, reduced motion, haptics, who is learning Elifba, the lesson card on the home screen, whether the introduction is finished);</li>
   <li>prayers you mark as performed;</li>
   <li>qada records: the period dates and numbers you enter, the qada prayers you mark, the qada fasting counter and chain settings;</li>
@@ -36,32 +37,50 @@
   <li>Elifba lesson progress;</li>
   <li>technical records: when the alert plan was last set up (and a flag if it could not be), the last clock reading used to notice a manual clock change, and whether you dismissed the time zone notice.</li>
 </ul>
-<p>Part of this (city and settings, dhikr counts, Elifba progress, interface preferences and the alert plan record) is kept in a shared area on the same device (App Group) that the app shares with its own widgets; the widgets read only the city and settings from it. Prayer marks, qada records and the clock reading are kept only in the app's own area. Only Vakit's own parts (the app and its widgets) can access the shared area.</p>
-<p>The Apple Watch app stores its own city choice, settings, dhikr counts and Elifba progress on the watch; they are not synced with the phone.</p>
-<p>None of this leaves your device or is sent to anyone. On iPhone, iPad and Apple Watch, deleting the app removes this information from the device. On a Mac, moving the app to the Trash may not remove it: it can remain in Vakit's folders in your user Library (under <code>~/Library/Containers</code> and <code>~/Library/Group Containers</code>), and you can remove it by deleting those folders.</p>
+<p>Part of this (city and settings, dhikr counts, Elifba progress, interface preferences and the alert plan record) is kept in a shared area on the same device (an App Group) used by the app and its own widgets. The widgets read the city, settings and a summary of Ramadan prayer times from it; if you add the Tasbih widget, it also shows and increases your dhikr count. Only Vakit's own parts (the app and its widgets) can access this area. The Apple Watch app keeps its own city, settings, dhikr counts and Elifba progress on the watch; they are not synced with the phone.</p>
+<p>None of this information leaves your device or is sent to anyone. On iPhone, iPad and Apple Watch, deleting the app deletes this information from the device. On a Mac, moving the app to the Trash may not delete it: it can remain in the Vakit folders in your user Library (under <code>~/Library/Containers</code> and <code>~/Library/Group Containers</code>); you can remove it by deleting those folders.</p>
 <h2>3. Backups</h2>
-<p>If you back up your device with iCloud Backup or to a computer, the information above is included in your device's own backup and can move to a new device. This backup is managed by Apple and your device settings; the developer has no access to it. iCloud Backup is not end-to-end encrypted unless Advanced Data Protection is turned on. A computer backup may be unencrypted.</p>
+<p>If you back up your device with iCloud Backup or to a computer, the information above is included in your device's own backup and can move to a new device. This backup is managed by Apple and your device settings; the developer cannot access it. An iCloud backup is not end-to-end encrypted unless Advanced Data Protection is on. A computer backup may be unencrypted.</p>
 <h2>4. Location</h2>
-<p>Location permission is optional and is requested only "While Using the App". It is used for two things:</p>
+<p>Location permission is optional and is requested only "While Using the App". Location is used for three things:</p>
 <ul>
   <li>finding the city nearest to you when you ask;</li>
-  <li>letting the Qibla compass find true north while the compass is open (there is no compass on a Mac).</li>
+  <li>letting the Qibla compass find true north while the compass is open (a Mac has no compass);</li>
+  <li>on iPhone and iPad, working out the distance and direction of mosques when you open "Nearby mosques".</li>
 </ul>
-<p>Your location is processed on your device and never leaves your device. Your raw location is not stored; only the city found in the list (its name and coordinates) is kept in your settings; qada records and the other information above contain no location. If you do not allow it, you choose your city from the list and every feature of the app still works (the compass shows magnetic north). You can turn the permission off at any time in Settings &gt; Vakit &gt; Location (on a Mac, System Settings &gt; Privacy &amp; Security &gt; Location Services).</p>
-<h2>5. Notifications</h2>
+<p>Your location is processed on your device. It is not sent anywhere, except that a mosque search sends an approximate area to Apple as described in section 5; your exact location is not sent. Your raw location is not stored; only the city found in the list (its name and coordinates) is kept in your settings. If you do not allow it, you choose your city from the list and every feature of the app still works (the compass shows magnetic north). You can turn the permission off at any time in Settings &gt; Vakit &gt; Location (on a Mac, System Settings &gt; Privacy &amp; Security &gt; Location Services).</p>
+<h2>5. Nearby mosques (iPhone and iPad)</h2>
+<p>"Nearby mosques" shows mosques around you or around the center of your chosen city, with distance and direction.</p>
+<ul>
+  <li><strong>Offline list:</strong> for Türkiye, a list of mosque locations from OpenStreetMap (© OpenStreetMap contributors, Open Database License 1.0) is built into the app. It is read on your device; nothing is sent to show it.</li>
+  <li><strong>Apple search, only when you tap:</strong> when you open the screen or tap "Search this area", the app asks Apple's local search (MapKit) for mosques. What is sent to Apple: the center of the area, rounded to about one kilometer, the size of the area (a few kilometers), and the search words "cami" and/or "mosque". A larger area may be split into up to nine such requests. Your exact location, your name, your city setting and your app data are not sent.</li>
+  <li><strong>When:</strong> never in the background and never automatically; only after your tap. The first time, the app explains this and searches only after you tap "Search". You can read the explanation again under ⓘ on that screen.</li>
+  <li><strong>Map:</strong> the map on this screen is Apple Maps; while the screen is open, map tiles are loaded from Apple.</li>
+  <li><strong>Directions:</strong> tapping "Directions" opens the Apple Maps app, which then works under Apple's own terms.</li>
+  <li><strong>Nothing is stored:</strong> search results and your location are kept only in memory while the screen is open and are discarded when you close it. The only thing written to your device is a note that you have read the explanation.</li>
+</ul>
+<p>Apple processes these requests under its own privacy policy (apple.com/legal/privacy). Because a mosque search can hint at religious belief, it is made only when you choose to search; the developer receives nothing.</p>
+<h2>6. Notifications, alarms and the Lock Screen</h2>
 <p>Prayer alerts are scheduled and played on your device. No remote (push) notifications are used. Background refresh is used only to renew the alert plan on the device.</p>
-<h2>6. Information kept by Apple</h2>
+<ul>
+  <li><strong>Suhoor alarm:</strong> if you turn it on, the alarm is set on your device with the iPhone's own alarm system (AlarmKit); permission is requested only for this alarm.</li>
+  <li><strong>Lock Screen countdown and Control Center button:</strong> the countdown (a Live Activity) starts and updates on your device; no remote updates are used.</li>
+</ul>
+<p>None of these send any information.</p>
+<h2>7. Sharing</h2>
+<p>If you choose to share the monthly prayer timetable or the Ramadan timetable, the file is prepared on your device and the system share sheet opens. You choose where it goes; Vakit sends nothing on its own. The temporary file is deleted afterwards.</p>
+<h2>8. Information kept by Apple</h2>
 <p>When you download the app from the App Store, Apple processes some information for its own services (for example, the download record). If you have turned on "Share with App Developers" on your device, Apple may share crash and usage information with the developer. This processing is subject to Apple's own privacy policy (apple.com/legal/privacy).</p>
 <p>The developer can see only the aggregated, anonymous statistics provided by App Store Connect (for example, the number of downloads, totals by country, and crash reports where you have allowed sharing). These statistics do not identify you, and the developer does not match them with any personal information.</p>
-<h2>7. Third parties</h2>
-<p>The app contains no third-party libraries, analytics or crash-reporting services. Your information is not sold, rented or shared with anyone.</p>
-<h2>8. Children</h2>
+<h2>9. Third parties</h2>
+<p>The app contains no third-party libraries, analytics or crash-reporting services. Your information is not sold, rented or shared with anyone. The only outside service the app talks to is Apple's map and local search, and only as described in section 5.</p>
+<h2>10. Children</h2>
 <p>Vakit does not receive personal information from any user, including children.</p>
-<h2>9. Your rights</h2>
-<p>Because the app does not send any information about you to the developer, the developer holds no record about you. You can delete the information on your device by deleting the app or managing your device backup.</p>
-<h2>10. Changes</h2>
-<p>If this policy changes, the new text will be published at the same address with its update date. If the app ever changes how it handles information (for example, an optional download), this policy will be updated beforehand.</p>
-<h2>11. Contact</h2>
+<h2>11. Your rights</h2>
+<p>Because the app does not send any information about you to the developer, the developer holds no record about you. You can delete the information on your device by deleting the app or managing your device backup. A KVKK information notice is published separately for users in Türkiye.</p>
+<h2>12. Changes</h2>
+<p>If this policy changes, the new text is published in the next version of the app and at the same web address, with its update date. If the app ever changes how it handles information, this policy will be updated beforehand.</p>
+<h2>13. Contact</h2>
 <p>Questions: <a href="mailto:iletisim@pintio.net">iletisim@pintio.net</a></p>
 </article>
 </main>
